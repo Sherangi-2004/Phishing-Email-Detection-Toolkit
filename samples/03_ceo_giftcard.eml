@@ -1,0 +1,24 @@
+Return-Path: <ceo.office@rnycompany.example>
+Received: from rnycompany.example (unknown [192.0.2.77])
+Authentication-Results: mx.mycompany.example;
+ spf=pass smtp.mailfrom=rnycompany.example;
+ dkim=pass header.d=rnycompany.example;
+ dmarc=none header.from=rnycompany.example
+From: "Nimal Perera (CEO)" <ceo.office@rnycompany.example>
+Reply-To: <nimal.perera.ceo@freemail.example>
+To: <student@mycompany.example>
+Subject: Quick favor - confidential
+Date: Wed, 09 Dec 2026 05:02:00 +0000
+Message-ID: <q77@rnycompany.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+
+Are you at your desk? I need you to buy 5 gift cards urgently for a
+client meeting. Keep this confidential and do not call me, I am in a
+meeting. Send me the card codes by reply as soon as possible.
+
+Thanks,
+Nimal
+Sent from my phone

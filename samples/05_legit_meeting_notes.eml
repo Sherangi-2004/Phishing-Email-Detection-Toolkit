@@ -1,0 +1,32 @@
+Return-Path: <kasun@mycompany.example>
+Received: from mail.mycompany.example ([192.0.2.20])
+Authentication-Results: mx.mycompany.example;
+ spf=pass smtp.mailfrom=mycompany.example;
+ dkim=pass header.d=mycompany.example;
+ dmarc=pass header.from=mycompany.example
+From: "Kasun Silva" <kasun@mycompany.example>
+To: <student@mycompany.example>
+Subject: Notes from today's project meeting
+Date: Thu, 10 Dec 2026 14:30:00 +0000
+Message-ID: <notes1012@mycompany.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY5"
+
+--BOUNDARY5
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+
+Attached are the notes from today's meeting. See you next week.
+
+Kasun
+
+--BOUNDARY5
+Content-Type: text/plain; name="meeting_notes.txt"
+Content-Disposition: attachment; filename="meeting_notes.txt"
+Content-Transfer-Encoding: base64
+
+TWVldGluZyBub3RlcyAtIFByb2plY3Qgc3luYwoxLiBSZXZpZXcgbGFiIHNjaGVkdWxlCjIuIFBs
+YW4gbmV4dCBzcHJpbnQK
+
+--BOUNDARY5--

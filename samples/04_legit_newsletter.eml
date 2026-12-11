@@ -1,0 +1,23 @@
+Return-Path: <news@university.example>
+Received: from mail.university.example ([192.0.2.10])
+Authentication-Results: mx.mycompany.example;
+ spf=pass smtp.mailfrom=university.example;
+ dkim=pass header.d=university.example;
+ dmarc=pass header.from=university.example
+From: "University Events" <news@university.example>
+Reply-To: <news@university.example>
+To: <student@mycompany.example>
+Subject: This month's campus events
+Date: Thu, 10 Dec 2026 10:00:00 +0000
+Message-ID: <events-dec@university.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hello students,
+
+Here are this month's events: a cybersecurity workshop on Friday and
+a career fair next week. See the full calendar here:
+https://www.university.example/events
+
+Best regards,
+Student Affairs Office
