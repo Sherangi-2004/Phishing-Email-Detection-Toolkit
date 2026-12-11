@@ -1,0 +1,112 @@
+{
+  "tool": "Phishing Email Detection & Investigation Toolkit",
+  "created": "2026-12-11T01:21:15",
+  "emails_analysed": 5,
+  "summary": {
+    "HIGH": 3,
+    "MEDIUM": 0,
+    "LOW": 2
+  },
+  "results": [
+    {
+      "file": "01_paypal_phish.eml",
+      "subject": "URGENT: Your account has been suspended",
+      "from": "PayPal Security <service@paypa1-secure.example>",
+      "verdict": "HIGH",
+      "score": 22,
+      "reasons": [
+        "+2  SPF check fail: the sending server is not allowed to send for this domain",
+        "+1  DKIM is 'none': the email has no valid digital signature",
+        "+3  DMARC failed: the domain owner says this email should not be trusted",
+        "+2  Reply-To goes to a different domain (freemail.example) than the sender (paypa1-secure.example)",
+        "+1  Return-Path domain (mailer-x9.example) is different from the sender (paypa1-secure.example)",
+        "+3  Display name pretends to be 'paypal' but the address is paypa1-secure.example",
+        "+3  Lookalike domain: 'paypa1-secure.example' imitates 'paypal'",
+        "+3  Link text shows 'https://www.paypal.com/verify' but really goes to hxxp://paypa1-secure[.]example/login/verify?id=8842",
+        "+4  Pressure / scare words: urgent, suspended, verify your account, within 24 hours, unusual activity, login"
+      ],
+      "urls": [
+        {
+          "defanged": "hxxp://paypa1-secure[.]example/login/verify?id=8842",
+          "domain": "paypa1-secure.example",
+          "shown_text": "https://www.paypal.com/verify",
+          "mismatch": true
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "file": "02_invoice_attachment.eml",
+      "subject": "Overdue Invoice INV-0042 - Immediate payment required",
+      "from": "Accounts Department <billing@invoices-portal.example>",
+      "verdict": "HIGH",
+      "score": 15,
+      "reasons": [
+        "+2  SPF check softfail: the sending server is not allowed to send for this domain",
+        "+1  DKIM is 'fail': the email has no valid digital signature",
+        "+3  DMARC failed: the domain owner says this email should not be trusted",
+        "+3  Double file extension (hides the real type): Invoice_INV-0042.pdf.html",
+        "+2  Risky attachment type '.html': Invoice_INV-0042.pdf.html",
+        "+4  Pressure / scare words: immediately, overdue, legal action, payment details"
+      ],
+      "urls": [],
+      "attachments": [
+        {
+          "filename": "Invoice_INV-0042.pdf.html",
+          "content_type": "text/html",
+          "size_bytes": 95,
+          "sha256": "85dfa15d08484e8011d10d400f028b2dc363cb34f78edbd39585c5fad4d31633"
+        }
+      ]
+    },
+    {
+      "file": "03_ceo_giftcard.eml",
+      "subject": "Quick favor - confidential",
+      "from": "Nimal Perera (CEO) <ceo.office@rnycompany.example>",
+      "verdict": "HIGH",
+      "score": 10,
+      "reasons": [
+        "+1  No DMARC result: the sender domain has no anti-spoofing policy",
+        "+2  Reply-To goes to a different domain (freemail.example) than the sender (rnycompany.example)",
+        "+3  Lookalike domain: 'rnycompany.example' imitates 'mycompany'",
+        "+4  Pressure / scare words: urgent, gift card, confidential, do not call"
+      ],
+      "urls": [],
+      "attachments": []
+    },
+    {
+      "file": "04_legit_newsletter.eml",
+      "subject": "This month's campus events",
+      "from": "University Events <news@university.example>",
+      "verdict": "LOW",
+      "score": 0,
+      "reasons": [],
+      "urls": [
+        {
+          "defanged": "hxxps://www[.]university[.]example/events",
+          "domain": "www.university.example",
+          "shown_text": null,
+          "mismatch": false
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "file": "05_legit_meeting_notes.eml",
+      "subject": "Notes from today's project meeting",
+      "from": "Kasun Silva <kasun@mycompany.example>",
+      "verdict": "LOW",
+      "score": 0,
+      "reasons": [],
+      "urls": [],
+      "attachments": [
+        {
+          "filename": "meeting_notes.txt",
+          "content_type": "text/plain",
+          "size_bytes": 72,
+          "sha256": "b510e54fa2bf05d9819ca3ed5974c262dfb61fcd0e362a11947e0131fb9d3037"
+        }
+      ]
+    }
+  ]
+}
