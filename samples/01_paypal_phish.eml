@@ -1,0 +1,39 @@
+Return-Path: <bounce@mailer-x9.example>
+Received: from mailer-x9.example (unknown [203.0.113.45])
+Authentication-Results: mx.mycompany.example;
+ spf=fail smtp.mailfrom=mailer-x9.example;
+ dkim=none;
+ dmarc=fail header.from=paypa1-secure.example
+From: "PayPal Security" <service@paypa1-secure.example>
+Reply-To: <help.desk.2024@freemail.example>
+To: <student@mycompany.example>
+Subject: URGENT: Your account has been suspended
+Date: Mon, 07 Dec 2026 09:15:00 +0000
+Message-ID: <abc123@mailer-x9.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUNDARY1"
+
+--BOUNDARY1
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+
+We noticed unusual activity. Your account has been suspended.
+You must verify your account within 24 hours or it will be closed.
+
+Verify now: http://paypa1-secure.example/login/verify?id=8842
+
+PayPal Security Team
+
+--BOUNDARY1
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We noticed unusual activity. Your account has been <b>suspended</b>.</p>
+<p>You must verify your account within 24 hours or it will be closed.</p>
+<p><a href="http://paypa1-secure.example/login/verify?id=8842">https://www.paypal.com/verify</a></p>
+<p>PayPal Security Team</p>
+</body></html>
+
+--BOUNDARY1--
